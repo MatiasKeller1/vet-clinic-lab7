@@ -3,5 +3,4 @@ vaccination:
   name: Hexavalent vaccine
   medication: Nobivac DHPPi+L
   dosage: 1 ml subcutaneous
-  notes: Applied without adverse reactions
   administered_at: <%= 1.month.ago + 15.minutes %>

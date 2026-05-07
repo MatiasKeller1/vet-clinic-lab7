@@ -27,43 +27,64 @@
       </div>
     </div>
 
-    <div class="row g-3">
+    <div class="row g-4">
+      <%# --- Photo (Active Storage) or placeholder --- %>
       <div class="col-md-4">
-        <div class="d-flex align-items-center">
-          <i class="bi bi-tag-fill text-secondary me-3 fs-5"></i>
-          <div>
-            <small class="text-muted d-block">Breed</small>
-            <strong><%= @pet.breed %></strong>
+        <% if @pet.photo.attached? %>
+          <%= image_tag @pet.photo,
+                        class: "img-fluid rounded shadow-sm",
+                        style: "max-width: 300px; width: 100%;",
+                        alt: "Photo of #{@pet.name}" %>
+        <% else %>
+          <div class="bg-light rounded d-flex align-items-center justify-content-center text-muted"
+               style="width: 100%; max-width: 300px; aspect-ratio: 1;">
+            <div class="text-center p-3">
+              <i class="bi bi-camera fs-1 d-block mb-2"></i>
+              <small>No photo available</small>
+            </div>
           </div>
-        </div>
+        <% end %>
       </div>
-      <div class="col-md-4">
-        <div class="d-flex align-items-center">
-          <i class="bi bi-calendar-heart-fill text-secondary me-3 fs-5"></i>
-          <div>
-            <small class="text-muted d-block">Date of birth</small>
-            <strong><%= friendly_date(@pet.date_of_birth) %></strong>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="d-flex align-items-center">
-          <i class="bi bi-speedometer text-secondary me-3 fs-5"></i>
-          <div>
-            <small class="text-muted d-block">Weight</small>
-            <strong><%= @pet.weight %> kg</strong>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <hr>
-
-    <div class="d-flex align-items-center">
-      <i class="bi bi-person-fill text-secondary me-3 fs-5"></i>
-      <div>
-        <small class="text-muted d-block">Owner</small>
-        <strong><%= link_to full_name(@pet.owner), @pet.owner, class: "text-decoration-none" %></strong>
+      <div class="col-md-8">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-tag-fill text-secondary me-3 fs-5"></i>
+              <div>
+                <small class="text-muted d-block">Breed</small>
+                <strong><%= @pet.breed %></strong>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-calendar-heart-fill text-secondary me-3 fs-5"></i>
+              <div>
+                <small class="text-muted d-block">Date of birth</small>
+                <strong><%= friendly_date(@pet.date_of_birth) %></strong>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-speedometer text-secondary me-3 fs-5"></i>
+              <div>
+                <small class="text-muted d-block">Weight</small>
+                <strong><%= @pet.weight %> kg</strong>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-person-fill text-secondary me-3 fs-5"></i>
+              <div>
+                <small class="text-muted d-block">Owner</small>
+                <strong><%= link_to full_name(@pet.owner), @pet.owner, class: "text-decoration-none" %></strong>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

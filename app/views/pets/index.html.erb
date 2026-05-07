@@ -15,6 +15,7 @@
     <table class="table table-hover align-middle mb-0">
       <thead class="table-dark">
         <tr>
+          <th style="width: 80px;">Photo</th>
           <th>Name</th>
           <th>Species</th>
           <th>Breed</th>
@@ -26,10 +27,22 @@
       <tbody>
         <% @pets.each do |pet| %>
           <tr>
+            <%# --- Thumbnail variant (60x60) or species emoji fallback --- %>
             <td>
-              <%= link_to pet, class: "text-decoration-none fw-semibold" do %>
-                <%= species_emoji(pet.species) %> <%= pet.name %>
+              <% if pet.photo.attached? %>
+                <%= image_tag pet.photo.variant(resize_to_fill: [60, 60]),
+                              class: "rounded",
+                              style: "width: 60px; height: 60px; object-fit: cover;",
+                              alt: pet.name %>
+              <% else %>
+                <div class="rounded bg-light d-flex align-items-center justify-content-center"
+                     style="width: 60px; height: 60px;">
+                  <span class="fs-3"><%= species_emoji(pet.species) %></span>
+                </div>
               <% end %>
+            </td>
+            <td>
+              <%= link_to pet.name, pet, class: "text-decoration-none fw-semibold" %>
             </td>
             <td><%= pet.species.capitalize %></td>
             <td><%= pet.breed %></td>

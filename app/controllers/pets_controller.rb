@@ -1,25 +1,23 @@
 class PetsController < ApplicationController
   before_action :set_pet, only: [:show, :edit, :update, :destroy]
 
-  # GET /pets
   def index
-    @pets = Pet.includes(:owner).order(:name)
+    @pets = Pet.with_attached_photo.includes(:owner).order(:name)
   end
 
-  # GET /pets/:id
   def show
-    # Eager load to avoid N+1 on the appointments table on the show page.
-    @pet = Pet.includes(:owner, appointments: :vet).find(params[:id])
+    @pet = Pet.with_attached_photo
+              .includes(:owner, appointments: :vet)
+              .find(params[:id])
   end
 
-  # GET /pets/new
   def new
     @pet = Pet.new
   end
 
-  # GET /pets/:id/edit
   def edit
   end
+
   def create
     @pet = Pet.new(pet_params)
     if @pet.save
@@ -29,6 +27,7 @@ class PetsController < ApplicationController
     end
   end
 
+  # PATCH/PUT /pets/:id
   def update
     if @pet.update(pet_params)
       redirect_to @pet, notice: "Pet was successfully updated."
@@ -36,6 +35,8 @@ class PetsController < ApplicationController
       render :edit, status: :unprocessable_entity
     end
   end
+
+  # DELETE /pets/:id
   def destroy
     @pet.destroy
     redirect_to pets_path, notice: "Pet was successfully deleted."
@@ -48,6 +49,7 @@ class PetsController < ApplicationController
   end
 
   def pet_params
-    params.require(:pet).permit(:name, :species, :breed, :date_of_birth, :weight, :owner_id)
+    params.require(:pet).permit(:name, :species, :breed, :date_of_birth,
+                                :weight, :owner_id, :photo)
   end
 end

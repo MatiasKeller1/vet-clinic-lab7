@@ -8,6 +8,7 @@ class TreatmentsController < ApplicationController
 
   def edit
   end
+
   def create
     @treatment = @appointment.treatments.build(treatment_params)
     if @treatment.save
@@ -16,6 +17,7 @@ class TreatmentsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
+
   def update
     if @treatment.update(treatment_params)
       redirect_to @appointment, notice: "Treatment was successfully updated."
@@ -23,11 +25,14 @@ class TreatmentsController < ApplicationController
       render :edit, status: :unprocessable_entity
     end
   end
+
   def destroy
     @treatment.destroy
     redirect_to @appointment, notice: "Treatment was successfully deleted."
   end
+
   private
+
   def set_appointment
     @appointment = Appointment.find(params[:appointment_id])
   end
@@ -35,7 +40,9 @@ class TreatmentsController < ApplicationController
   def set_treatment
     @treatment = @appointment.treatments.find(params[:id])
   end
+
   def treatment_params
-    params.require(:treatment).permit(:name, :medication, :dosage, :notes, :administered_at)
+    params.require(:treatment).permit(:name, :medication, :dosage,
+                                      :clinical_notes, :administered_at)
   end
 end

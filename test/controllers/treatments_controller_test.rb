@@ -5,6 +5,7 @@ class TreatmentsControllerTest < ActionDispatch::IntegrationTest
     @appointment = appointments(:past_completed)
     @treatment   = treatments(:vaccination)
   end
+
   test "should get new" do
     get new_appointment_treatment_url(@appointment)
     assert_response :success
@@ -21,7 +22,7 @@ class TreatmentsControllerTest < ActionDispatch::IntegrationTest
         name:            "Antibiotic",
         medication:      "Amoxicillin",
         dosage:          "10 mg/kg",
-        notes:           "Twice a day for 5 days",
+        clinical_notes:  "<p>Twice a day for 5 days</p>",
         administered_at: Time.current
       } }
     end
@@ -39,7 +40,7 @@ class TreatmentsControllerTest < ActionDispatch::IntegrationTest
         name:            "",
         medication:      "",
         dosage:          "",
-        notes:           "",
+        clinical_notes:  "",
         administered_at: nil
       } }
     end

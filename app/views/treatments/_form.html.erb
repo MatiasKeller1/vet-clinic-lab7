@@ -1,7 +1,3 @@
-<%# Nested form: the URL must include the parent appointment.
-    Passing [appointment, treatment] tells Rails to build the path
-    /appointments/:appointment_id/treatments[/:id]. %>
-
 <%= form_with(model: [appointment, treatment], class: "mb-4") do |f| %>
   <%= render "shared/error_messages", object: treatment %>
 
@@ -25,9 +21,13 @@
     <%= f.datetime_field :administered_at, class: "form-control" %>
   </div>
 
+  <%# --- Rich text editor (Action Text / Trix) --- %>
   <div class="mb-3">
-    <%= f.label :notes, class: "form-label" %>
-    <%= f.text_area :notes, rows: 4, class: "form-control" %>
+    <%= f.label :clinical_notes, class: "form-label" %>
+    <%= f.rich_text_area :clinical_notes, class: "form-control" %>
+    <small class="form-text text-muted">
+      Use formatting (headings, bold, lists, links) to organize observations.
+    </small>
   </div>
 
   <div class="d-flex gap-2">

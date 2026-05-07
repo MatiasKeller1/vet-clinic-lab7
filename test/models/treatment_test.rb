@@ -40,7 +40,6 @@ class TreatmentTest < ActiveSupport::TestCase
       name:            "Vaccine",
       medication:      "Some medication",
       dosage:          "1 ml",
-      notes:           "Applied without issues",
       administered_at: Time.current
     }
   end
